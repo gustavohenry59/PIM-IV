@@ -1,0 +1,25 @@
+@model IEnumerable<PIMIV.Models.Chamado>
+
+<h2>Lista de Chamados</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Status</th>
+            <th>Data</th>
+            <th>Categoria</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var chamado in Model)
+    {
+        <tr>
+            <td>@chamado.Titulo</td>
+            <td>@chamado.Status</td>
+            <td>@chamado.DataAbertura.ToShortDateString()</td>
+            <td>@chamado.Categoria</td>
+        </tr>
+    }
+    </tbody>
+</table>
